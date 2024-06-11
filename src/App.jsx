@@ -1,12 +1,24 @@
 import { Canvas } from "@react-three/fiber";
 import { Experience } from "./components/Experience";
+import { Interface } from "./components/Interface";
+import { Sun } from "./components/Sun";
 
 function App() {
   return (
-    <Canvas shadows camera={{ position: [3, 3, 3], fov: 30 }}>
-      <color attach="background" args={["#ececec"]} />
-      <Experience />
-    </Canvas>
+    <>
+      <Interface />
+      <Canvas
+        gl={{
+          antialias: true,
+        }}
+        shadows
+        camera={{ position: [5, 6, 5] }}
+      >
+        <Experience />
+
+        <Sun />
+      </Canvas>
+    </>
   );
 }
 
