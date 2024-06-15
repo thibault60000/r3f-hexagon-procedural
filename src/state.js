@@ -34,6 +34,7 @@ export default create((set) => ({
 
     generation: {
         seed: Math.random(),
+        scale: 0.2,
         lacunarity: 2,
         persistance: 0.5,
         octaves: 6,

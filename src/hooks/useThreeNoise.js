@@ -17,8 +17,10 @@ export default function useThreeNoice(options) {
             ...options
         })
 
-        return FMB, [options, generation]
-    })
+        return FMB
+    }, [options, generation])
+
+    console.log("NOISE", noise);
 
     return (vec3) => {
         // 1. Crée un vecteur 2D avec les coordonnées x et y du vecteur 3D

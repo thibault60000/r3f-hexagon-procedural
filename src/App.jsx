@@ -12,7 +12,7 @@ function App() {
           antialias: true,
         }}
         shadows
-        camera={{ position: [5, 6, 5] }}
+        camera={{ position: [1, 1, 1] }}
       >
         <Experience />
 

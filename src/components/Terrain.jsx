@@ -1,25 +1,28 @@
+import useColor from "../hooks/useColor";
 import state from "../state";
+import { FrontSide } from "three";
 import useThreeNoice from "../hooks/useThreeNoise";
 import { useCallback, useEffect, useRef } from "react";
+import * as THREE from "three";
+
+import { useSpring } from "@react-spring/three";
 
 const tempV4 = new THREE.Object3D();
 
 export const Terrain = ({ points }) => {
   // Récupère les différents states
   const colors = state((state) => state.colors);
-  const eauValue = colors.eau.value;
   const generation = state((state) => state.generation);
 
   // Définit les hooks avec la valeur de l'eau
-  const noise = useThreeNoice(eauValue);
-  const color = useColor(colorValue);
-
-  const ref = useRef();
+  let noise = useThreeNoice(colors["eau"].value);
+  let ref = useRef();
+  let color = useColor(colors["eau"].value);
 
   const generate = useCallback(
     (scale) => {
       if (ref.current) {
-        const mesh = ref.current;
+        let mesh = ref.current;
 
         points.forEach((point, i) => {
           // Copie la position du point dans tempV4
@@ -33,23 +36,22 @@ export const Terrain = ({ points }) => {
 
           // Met à jour la matrice de transformation de tempV4
           tempV4.updateMatrix();
-
           // Clone la position, l'échelle selon la génération
-          const position = tempV4.position
+          let position = tempV4.position
             .clone()
-            .multiplyScalar(generation.Scale);
+            .multiplyScalar(generation.scale);
 
           // Calcule le bruit de Perlin pour le point
           let height = noise(position) * generation.height;
 
           // Calcule la couleur en fonction de la hauteur
-          const color = color(height);
+          const c = color(height);
 
           // Si la hauteur est en dessous du niveau de l'eau, ajuste-la
-          if (height <= colors.eau.value) bruit = eauValue;
+          if (height <= colors["eau"].value) height = colors["eau"].value;
 
           // Ajuste l'échelle en Z en fonction de la hauteur
-          tempV4.scale.z *= 40 * bruit;
+          tempV4.scale.z *= 40 * height;
 
           // Met à jour la matrice de transformation avec la nouvelle échelle en Z
           tempV4.updateMatrix();
@@ -58,7 +60,7 @@ export const Terrain = ({ points }) => {
           mesh.setMatrixAt(i, tempV4.matrix);
 
           // Définit la couleur de l'instance
-          mesh.setColorAt(i, color);
+          mesh.setColorAt(i, c);
         });
 
         // Marque les matrices et les couleurs pour mise à jour
@@ -66,12 +68,37 @@ export const Terrain = ({ points }) => {
         mesh.instanceColor.needsUpdate = true;
       }
     },
-    [points, generation, colors, noise, color]
+    [points, noise, colors, color, generation]
   );
+
+  const { scale } = useSpring({
+    scale: 1,
+    onChange: ({ value: { scale } }) => {
+      generate(scale);
+    },
+  });
+
+  useEffect(() => {
+    scale.start({ from: 0, to: 1 });
+  }, []);
 
   useEffect(() => {
     generate();
   }, [generate]);
 
-  return <group></group>;
+  return (
+    <group>
+      {points && (
+        <instancedMesh
+          castShadow
+          receiveShadow
+          ref={ref}
+          args={[null, null, points?.length]}
+        >
+          <boxGeometry />
+          <meshPhongMaterial shadowSide={FrontSide} side={FrontSide} />
+        </instancedMesh>
+      )}
+    </group>
+  );
 };

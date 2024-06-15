@@ -2,24 +2,28 @@ import { Color, MathUtils } from "three";
 import state from "../state";
 
 export default function useColor() {
-    const { eau, rivage, plage, prairie, foret, pierre, neige } = state((state) => state.colors);
+    const colors = state((state) => state.colors);
+    const { eau, rivage, plage, prairie, foret, pierre, neige } = colors;
 
     const eauValue = eau.value;
 
     // Utilisation d'une  IIFE (Immediately Invoked Function Expression)
     return (height) => {
+
         // Création d'un tableau de plage de couleurs
         const colorRanges = [
-            { threshold: eauValue, color: eau.color }, // eau
-            { threshold: eauValue + rivage.value, color: rivage.color }, // rivage
-            { threshold: eauValue + plage.value, color: plage.color }, // plage
-            { threshold: eauValue + prairie.value, color: prairie.color }, // prairie
-            { threshold: eauValue + foret.value, color: foret.color }, // foret
-            { threshold: eauValue + pierre.value, color: pierre.color }, // pierre
+            { threshold: eauValue, color: eau.color },
+            { threshold: eauValue + rivage.value, color: rivage.color },
+            { threshold: eauValue + plage.value, color: plage.color },
+            { threshold: eauValue + prairie.value, color: prairie.color }, 
+            { threshold: eauValue + foret.value, color: foret.color }, 
+            { threshold: eauValue + pierre.value, color: pierre.color }, 
         ];
 
+        console.log("cor")
         let selectedColor = new Color(neige.color); // neige (default)
 
+        console.log("selectedColor", selectedColor)
         // On parcourt les plages de couleurs pour trouver la bonne couleur en fonction du seuil
         for (const range of colorRanges) {
             if (height <= range.threshold) {
@@ -56,21 +60,7 @@ export default function useColor() {
     };
 }
 
-/** Explication du mapLinear
- * 
- * => permet de remapper une valeur d'un intervalle à un autre. On prend une valeur dans une certaine
- * plage de nombre et on la converti en une valeur proportionnelle dans une autre plage de nombre.
- * 
- * mapLinear(x, a1, a2, b1, b2) 
- * => x est la valeur à remapper, a1 et a2 sont les bornes de l'intervalle, 
- * b1 et b2 sont les bornes de l'intervalle de destination.
- */
-
-
-/** Exemple du mapLinear 
- * 
- * Supposons que nous avons une valeur x qui varie de 0 à 10, et nous voulons la 
- * remapper pour qu'elle varie de 0 à 100. Voici comment utiliser mapLinear
+/** mapLinear => Permet de remapper une valeur d'un intervalle à un autre
  * 
  * const x = 5; // Une valeur entre 0 et 10
  * const a1 = 0; // Borne inférieure de l'intervalle d'origine
