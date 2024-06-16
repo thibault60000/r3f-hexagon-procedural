@@ -5,7 +5,7 @@ import { useSpring } from "@react-spring/three";
 import useColor from "../hooks/useColor";
 import state from "../state";
 import useThreeNoice from "../hooks/useThreeNoise";
-import { Hexagon } from "./Hexagon";
+import { useGLTF } from "@react-three/drei";
 
 const tempV4 = new THREE.Object3D();
 
@@ -28,7 +28,13 @@ export const Terrain = ({ points }) => {
         points.forEach((point, index) => {
           // Copie la position du point dans tempV4
           tempV4.position.copy(point);
-          tempV4.scale.setScalar(0.01); // Définit une échelle de base
+
+          //tempV4.scale.setScalar(0.01); // Définit une échelle de base
+          tempV4.rotation.x = Math.PI / 2;
+
+          // Rotate Y to 45deg
+          tempV4.rotation.y = Math.PI / 2;
+          tempV4.scale.setScalar(0.1); // Définit une échelle de base
 
           // Applique l'échelle donnée en argument
           if (scale) {
@@ -52,8 +58,12 @@ export const Terrain = ({ points }) => {
           // Si la hauteur est en dessous du niveau de l'eau, ajuste-la
           if (height <= colors["eau"].value) height = colors["eau"].value;
 
-          // Ajuste l'échelle en Z en fonction de la hauteur
-          tempV4.scale.z *= 40 * height;
+          // Ajuste l'échelle en Y en fonction de la hauteur
+          const originalScaleY = tempV4.scale.y;
+          tempV4.scale.y *= 20 * height;
+
+          // Ajuste la position en Y pour compenser l'échelle
+          tempV4.position.z += (tempV4.scale.y - originalScaleY) * 0.5;
 
           // Met à jour la matrice de transformation avec la nouvelle échelle en Z
           tempV4.updateMatrix();
@@ -88,15 +98,20 @@ export const Terrain = ({ points }) => {
     generate();
   }, [generate]);
 
+  const { nodes, materials } = useGLTF("models/hexagon.glb");
+
   return (
     <group>
       <instancedMesh
         castShadow
         receiveShadow
         ref={ref}
-        args={[null, null, points?.length]}
+        args={[
+          nodes.Cylinder.geometry,
+          nodes.Cylinder.material,
+          points?.length,
+        ]}
       >
-        <Hexagon />
         <meshPhongMaterial
           shadowSide={THREE.FrontSide}
           side={THREE.FrontSide}
@@ -105,3 +120,5 @@ export const Terrain = ({ points }) => {
     </group>
   );
 };
+
+useGLTF.preload("models/hexagon.glb");

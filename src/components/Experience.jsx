@@ -1,7 +1,5 @@
 import { Environment, OrbitControls } from "@react-three/drei";
-import { Suspense } from "react";
 import { useControls } from "leva";
-
 import { useMapCreator } from "../hooks/useMapCreator";
 import { Terrain } from "./Terrain";
 
