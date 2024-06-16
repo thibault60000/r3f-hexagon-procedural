@@ -1,11 +1,11 @@
+import * as THREE from "three";
+import { useCallback, useEffect, useRef } from "react";
+import { useSpring } from "@react-spring/three";
+
 import useColor from "../hooks/useColor";
 import state from "../state";
-import { FrontSide } from "three";
 import useThreeNoice from "../hooks/useThreeNoise";
-import { useCallback, useEffect, useRef } from "react";
-import * as THREE from "three";
-
-import { useSpring } from "@react-spring/three";
+import { Hexagon } from "./Hexagon";
 
 const tempV4 = new THREE.Object3D();
 
@@ -22,9 +22,10 @@ export const Terrain = ({ points }) => {
   const generate = useCallback(
     (scale) => {
       if (ref.current) {
+        /* Focus le InstancedMesh */
         let mesh = ref.current;
 
-        points.forEach((point, i) => {
+        points.forEach((point, index) => {
           // Copie la position du point dans tempV4
           tempV4.position.copy(point);
           tempV4.scale.setScalar(0.01); // Définit une échelle de base
@@ -36,6 +37,7 @@ export const Terrain = ({ points }) => {
 
           // Met à jour la matrice de transformation de tempV4
           tempV4.updateMatrix();
+
           // Clone la position, l'échelle selon la génération
           let position = tempV4.position
             .clone()
@@ -57,10 +59,10 @@ export const Terrain = ({ points }) => {
           tempV4.updateMatrix();
 
           // Applique la matrice transformée à l'instance correspondante
-          mesh.setMatrixAt(i, tempV4.matrix);
+          mesh.setMatrixAt(index, tempV4.matrix);
 
           // Définit la couleur de l'instance
-          mesh.setColorAt(i, c);
+          mesh.setColorAt(index, c);
         });
 
         // Marque les matrices et les couleurs pour mise à jour
@@ -88,17 +90,18 @@ export const Terrain = ({ points }) => {
 
   return (
     <group>
-      {points && (
-        <instancedMesh
-          castShadow
-          receiveShadow
-          ref={ref}
-          args={[null, null, points?.length]}
-        >
-          <boxGeometry />
-          <meshPhongMaterial shadowSide={FrontSide} side={FrontSide} />
-        </instancedMesh>
-      )}
+      <instancedMesh
+        castShadow
+        receiveShadow
+        ref={ref}
+        args={[null, null, points?.length]}
+      >
+        <Hexagon />
+        <meshPhongMaterial
+          shadowSide={THREE.FrontSide}
+          side={THREE.FrontSide}
+        />
+      </instancedMesh>
     </group>
   );
 };

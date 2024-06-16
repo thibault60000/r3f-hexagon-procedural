@@ -1,6 +1,5 @@
 {
   "dependencies": {
-    "@react-spring/three": "^9.7.3",
     "@react-three/drei": "^9.106.0",
     "@react-three/fiber": "^8.16.8",
     "@types/three": "^0.165.0",
@@ -23,7 +22,7 @@
     "vite": "^4.1.0"
   },
   "name": "r3f-hexagon-procedual",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "Procedual Hexagons with R3F",
   "scripts": {

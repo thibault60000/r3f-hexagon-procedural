@@ -1,7 +1,7 @@
-import { useMemo } from "react";
-import state from "../state";
-import { FBM } from "three-noise";
 import { MathUtils, Vector2 } from "three";
+import { useMemo } from "react";
+import { FBM } from "three-noise";
+import state from "../state";
 
 export default function useThreeNoice(options) {
     const generation = state((state) => state.generation);
@@ -12,15 +12,13 @@ export default function useThreeNoice(options) {
         // Création d'une nouvelle instance de FBM (Fractal Brownian Motion)
         const FMB = new FBM({
             seed,
-            lacunarity: lacunarity *4,
+            lacunarity: lacunarity * 4,
             persistance: persistance * 0.5,
             ...options
         })
 
         return FMB
     }, [options, generation])
-
-    console.log("NOISE", noise);
 
     return (vec3) => {
         // 1. Crée un vecteur 2D avec les coordonnées x et y du vecteur 3D
@@ -33,6 +31,10 @@ export default function useThreeNoice(options) {
         const remappedValue = MathUtils.mapLinear(noiseValue, -1, 1, 0, 1);
     
         // 4. Élève la valeur remappée au carré pour ajuster la distribution
+        /**
+         * Lorsqu'on élève au carré une valeur comprise entre 0 et 1, les valeurs proches de 0 deviennent encore plus petites et les valeurs
+         * proches de 1 restent proches de 1. 
+         */
         const finalValue = Math.pow(remappedValue, 2);
     
         // 5. Retourne la valeur finale

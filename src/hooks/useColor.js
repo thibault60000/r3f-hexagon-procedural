@@ -7,7 +7,7 @@ export default function useColor() {
 
     const eauValue = eau.value;
 
-    // Utilisation d'une  IIFE (Immediately Invoked Function Expression)
+    // Utilisation d'une IIFE (Immediately Invoked Function Expression)
     return (height) => {
 
         // Création d'un tableau de plage de couleurs
@@ -20,10 +20,8 @@ export default function useColor() {
             { threshold: eauValue + pierre.value, color: pierre.color }, 
         ];
 
-        console.log("cor")
         let selectedColor = new Color(neige.color); // neige (default)
 
-        console.log("selectedColor", selectedColor)
         // On parcourt les plages de couleurs pour trouver la bonne couleur en fonction du seuil
         for (const range of colorRanges) {
             if (height <= range.threshold) {

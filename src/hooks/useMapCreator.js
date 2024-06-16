@@ -1,7 +1,9 @@
 import { useMemo } from "react"
 import * as THREE from "three"
 
-export const useMapCreator = (radius= 10, gap = 0.6) => {
+const UNIT_MULTIPLIER = 0.176
+
+export const useMapCreator = (radius= 10, gap = 1.1) => {
 
   // Utilise useMemo pour mémoriser les points calculés
   const points = useMemo(() => {
@@ -9,7 +11,7 @@ export const useMapCreator = (radius= 10, gap = 0.6) => {
     pts.push(new THREE.Vector3()); // Ajoute le point central (origine)
 
     // Calcule l'unité de distance en fonction de l'écart
-    let unit = gap * 0.176;
+    let unit = gap * UNIT_MULTIPLIER;
 
     // Définir l'angle de rotation pour chaque segment d'hexagone (60 degrés)
     let angle = Math.PI / 3;
