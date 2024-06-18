@@ -47,10 +47,10 @@ export const Terrain = ({ points }) => {
           // Clone la position, l'échelle selon la génération
           let position = tempV4.position
             .clone()
-            .multiplyScalar(generation.scale);
+            .multiplyScalar(generation.scale.value);
 
           // Calcule le bruit de Perlin pour le point
-          let height = noise(position) * generation.height;
+          let height = noise(position) * generation.height.value;
 
           // Calcule la couleur en fonction de la hauteur
           const c = color(height);

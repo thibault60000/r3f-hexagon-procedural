@@ -17,7 +17,7 @@ function App() {
           toneMappingExposure: 1.3,
           outputEncoding: THREE.sRGBEncoding,
         }}
-        camera={{ position: [2, 3, 2], fov: 60 }}
+        camera={{ position: [3, 4, 3], fov: 60 }}
       >
         <Suspense fallback={null}>
           <Experience />

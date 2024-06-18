@@ -1,16 +1,10 @@
 import { Environment, OrbitControls } from "@react-three/drei";
-import { useControls } from "leva";
 import { useMapCreator } from "../hooks/useMapCreator";
 import { Terrain } from "./Terrain";
 
 export const Experience = () => {
-  const { radius, gap } = useControls("Terrain", {
-    radius: { value: 10, min: 1, max: 30, step: 1, label: "Rayon" },
-    gap: { value: 1, min: 1, max: 1.5, step: 0.1, label: "Espacement" },
-  });
-
   /* Create all points (x, y, z) for the terrain */
-  const points = useMapCreator(radius, gap);
+  const points = useMapCreator();
 
   return (
     <>

@@ -1,10 +1,14 @@
 import { useMemo } from "react"
 import * as THREE from "three"
+import state from "../state";
 
 const UNIT_MULTIPLIER = 0.176
 
-export const useMapCreator = (radius= 10, gap = 1.1) => {
+export const useMapCreator = () => {
+  const terrain = state((state) => state.terrain);
 
+  const { radius, gap } = terrain;
+ 
   // Utilise useMemo pour mémoriser les points calculés
   const points = useMemo(() => {
     let pts = []; // Tableau pour stocker les points
