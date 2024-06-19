@@ -105,6 +105,23 @@ export default create((set) => ({
           label: "Hauteur"
         }
     },
+
+    presets: {
+      theWall: {
+        label: "The Wall",
+        seed: 43,
+        radius: 2, 
+        gap: 1,
+        scale:10,
+        noiseType: FastNoiseLite.NoiseType.Cellular,
+        fractalType: FastNoiseLite.FractalType.PingPong,
+        frequency: 0.01,
+        lacunarity: 1.5,
+        octaves:1,
+        gain: 0,
+        height: 2
+      }
+    },
     
     setGeneration: (key, value) =>
       set(

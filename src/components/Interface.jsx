@@ -9,10 +9,12 @@ export const Interface = () => {
   const terrain = state((state) => state.terrain);
   const setTerrain = state((state) => state.setTerrain);
 
+  const presets = state((state) => state.presets);
+
   useControls("Génération", {
     seed: {
       value: generation.seed,
-      onChange: (v) => setGeneration('seed', v),
+      onChange: (v) => setGeneration("seed", v),
       label: "Seed",
     },
   });
@@ -44,7 +46,6 @@ export const Interface = () => {
       Object.keys(generation)
         .filter((k) => k !== "seed")
         .forEach((param) => {
-
           /* Case for Number */
           if (typeof generation[param] === "number") {
             res[param] = {
@@ -56,8 +57,11 @@ export const Interface = () => {
             };
           }
 
-          /* Case for Object */ 
-          if (typeof generation[param] === "object" && !generation[param].options) {
+          /* Case for Object */
+          if (
+            typeof generation[param] === "object" &&
+            !generation[param].options
+          ) {
             res[param] = {
               value: generation[param].value,
               min: generation[param].min,
@@ -68,7 +72,10 @@ export const Interface = () => {
           }
 
           /* Case for Object with options */
-          if (typeof generation[param] === "object" && generation[param].options) {
+          if (
+            typeof generation[param] === "object" &&
+            generation[param].options
+          ) {
             res[param] = {
               value: generation[param].value,
               options: generation[param].options,
@@ -86,8 +93,51 @@ export const Interface = () => {
   return (
     <>
       {/* Leva */}
-      <div className="fixed top-0 right-0">
+      <div className="fixed top-2 right-2">
         <Leva fill />
+      </div>
+      <div
+        className="fixed bg-[#292d39] shadow-xl min-w-[200px] top-2 left-2 border-transparent flex flex-col rounded-lg gap-2"
+      >
+          <div className="px-4 text-center pt-2 pb-0 rounded-lg">
+            <h1 className="text-white"> Presets </h1>
+          </div>
+          <div className="bg-[#181c20] rounded-lg p-4">
+            {Object.entries(presets).map(([key, value]) => {
+                return (
+            
+                <button
+                  key={key}
+                  className="bg-transparent text-gray-500 hover:text-white"
+                  onClick={() => {
+                    setGeneration("seed", value.seed);
+                    setTerrain("radius", value.radius);
+                    setTerrain("gap", value.gap);
+                    setDeepGeneration("scale", value.scale);
+                    setDeepGeneration("noiseType", value.noiseType);
+                    setDeepGeneration("fractalType", value.fractalType);
+                    setDeepGeneration("frequency", value.frequency);
+                    setDeepGeneration("lacunarity", value.lacunarity);
+                    setDeepGeneration("octaves", value.octaves);
+                    setDeepGeneration("gain", value.gain);
+                    setDeepGeneration("height", value.height);
+                    Leva.store.set({
+                      generation: {
+                        seed: value.seed,
+                        // Autres propriétés de génération mises à jour
+                      },
+                      terrain: {
+                        radius: value.radius,
+                        gap: value.gap,
+                      },
+                      // Autres panneaux ou sections de Leva que vous mettez à jour
+                    });
+                  }}
+                >
+                   {value.label}
+                </button>
+              )})}
+          </div>
       </div>
 
       {/* Title */}
