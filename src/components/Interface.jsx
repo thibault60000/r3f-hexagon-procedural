@@ -12,10 +12,7 @@ export const Interface = () => {
   useControls("Génération", {
     seed: {
       value: generation.seed,
-      min: 0,
-      max: 1,
-      step: 0.01,
-      onChange: (v) => setGeneration("seed", v),
+      onChange: (v) => setGeneration('seed', v),
       label: "Seed",
     },
   });
@@ -47,6 +44,8 @@ export const Interface = () => {
       Object.keys(generation)
         .filter((k) => k !== "seed")
         .forEach((param) => {
+
+          /* Case for Number */
           if (typeof generation[param] === "number") {
             res[param] = {
               value: generation[param],
@@ -57,11 +56,22 @@ export const Interface = () => {
             };
           }
 
-          if (typeof generation[param] === "object") {
+          /* Case for Object */ 
+          if (typeof generation[param] === "object" && !generation[param].options) {
             res[param] = {
               value: generation[param].value,
               min: generation[param].min,
               max: generation[param].max,
+              onChange: (v) => setDeepGeneration(param, v),
+              label: generation[param].label,
+            };
+          }
+
+          /* Case for Object with options */
+          if (typeof generation[param] === "object" && generation[param].options) {
+            res[param] = {
+              value: generation[param].value,
+              options: generation[param].options,
               onChange: (v) => setDeepGeneration(param, v),
               label: generation[param].label,
             };
@@ -76,7 +86,7 @@ export const Interface = () => {
   return (
     <>
       {/* Leva */}
-      <div class="fixed top-0 right-0">
+      <div className="fixed top-0 right-0">
         <Leva fill />
       </div>
 
