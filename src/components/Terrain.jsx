@@ -41,6 +41,8 @@ export const Terrain = ({ points }) => {
             tempV4.scale.multiplyScalar(scale);
           }
 
+          mesh.setColorAt(index,  new THREE.Color(0x000000));
+
           // Met à jour la matrice de transformation de tempV4
           tempV4.updateMatrix();
 

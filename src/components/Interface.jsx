@@ -11,19 +11,19 @@ export const Interface = () => {
 
   const presets = state((state) => state.presets);
 
-  useControls("Génération", {
+  const [getStoreSeed, setStoreSeed] = useControls("Génération", () => ({
     seed: {
       value: generation.seed,
       onChange: (v) => setGeneration("seed", v),
       label: "Seed",
     },
-  });
+  }));
 
-  useControls("Terrain", {
+  const [getStoreTerrain, setStoreTerrain] = useControls("Terrain", () => ({
     radius: {
       value: terrain.radius,
       min: 1,
-      max: 40,
+      max: 100,
       step: 1,
       label: "Rayon",
       onChange: (v) => setTerrain("radius", v),
@@ -36,9 +36,9 @@ export const Interface = () => {
       label: "Espacement",
       onChange: (v) => setTerrain("gap", v),
     },
-  });
+  }));
 
-  useControls(
+  const [getStoreGeneration, setStoreGeneration] = useControls(
     "Paramètres",
     () => {
       const res = {};
@@ -96,54 +96,49 @@ export const Interface = () => {
       <div className="fixed top-2 right-2">
         <Leva fill />
       </div>
-      <div
-        className="fixed bg-[#292d39] shadow-xl min-w-[200px] top-2 left-2 border-transparent flex flex-col rounded-lg gap-2"
-      >
-          <div className="px-4 text-center pt-2 pb-0 rounded-lg">
-            <h1 className="text-white"> Presets </h1>
-          </div>
-          <div className="bg-[#181c20] rounded-lg p-4">
-            {Object.entries(presets).map(([key, value]) => {
-                return (
-            
-                <button
-                  key={key}
-                  className="bg-transparent text-gray-500 hover:text-white"
-                  onClick={() => {
-                    setGeneration("seed", value.seed);
-                    setTerrain("radius", value.radius);
-                    setTerrain("gap", value.gap);
-                    setDeepGeneration("scale", value.scale);
-                    setDeepGeneration("noiseType", value.noiseType);
-                    setDeepGeneration("fractalType", value.fractalType);
-                    setDeepGeneration("frequency", value.frequency);
-                    setDeepGeneration("lacunarity", value.lacunarity);
-                    setDeepGeneration("octaves", value.octaves);
-                    setDeepGeneration("gain", value.gain);
-                    setDeepGeneration("height", value.height);
-                    Leva.store.set({
-                      generation: {
-                        seed: value.seed,
-                        // Autres propriétés de génération mises à jour
-                      },
-                      terrain: {
-                        radius: value.radius,
-                        gap: value.gap,
-                      },
-                      // Autres panneaux ou sections de Leva que vous mettez à jour
-                    });
-                  }}
-                >
-                   {value.label}
-                </button>
-              )})}
-          </div>
+
+      {/* Presets */}
+      <div className="fixed bg-[#292d39] shadow-xl min-w-[200px] top-2 left-2 border-transparent flex flex-col rounded-lg gap-2">
+        <div className="px-4 text-center pt-2 pb-0 rounded-lg">
+          <h1 className="text-white text-sm"> Presets </h1>
+        </div>
+        <div className="bg-[#181c20] rounded-lg p-4 flex flex-col gap-2 items-start">
+          {Object.entries(presets).map(([key, value]) => {
+            return (
+              <button
+                key={key}
+                className="bg-transparent text-gray-500 hover:text-white text-xs"
+                onClick={() => {
+                  setStoreSeed({
+                    seed: value.seed,
+                  });
+                  setStoreTerrain({
+                    radius: value.radius,
+                    gap: value.gap,
+                  });
+                  setStoreGeneration({
+                    scale: value.scale,
+                    noiseType: value.noiseType,
+                    fractalType: value.fractalType,
+                    frequency: value.frequency,
+                    lacunarity: value.lacunarity,
+                    octaves: value.octaves,
+                    gain: value.gain,
+                    height: value.height,
+                  });
+                }}
+              >
+                 {value.label}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Title */}
       <div className="flex absolute top-5 items-center left-1/2 transform -translate-x-1/2 justify-center text-stone-300 font-mono text-center flex-col gap-1">
         <h1 className="text-3xl">Prodecural Terrain Generation</h1>
-        <p>Version 1.0.2</p>
+        <p>Version 1.0.3</p>
         <p className="text-stone-400 text-sm">Seed #{generation.seed}</p>
       </div>
 
