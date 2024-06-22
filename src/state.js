@@ -296,6 +296,7 @@ export default create((set) => ({
         state.lights[key].value = value
       }),
     ),
+
   setKey: (key, value) =>
     set(
       produce((state) => {

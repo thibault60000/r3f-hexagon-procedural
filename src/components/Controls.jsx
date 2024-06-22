@@ -1,5 +1,6 @@
 import { Leva, useControls } from 'leva'
 import state from '../state'
+import { Presets } from './Presets'
 
 export const Controls = () => {
   const generation = state((state) => state.generation)
@@ -12,7 +13,7 @@ export const Controls = () => {
   const lights = state((state) => state.lights)
   const setLights = state((state) => state.setLights)
 
-  useControls('Génération', () => ({
+  const [_, setStoreSeed] = useControls('Génération', () => ({
     seed: {
       value: generation.seed,
       onChange: (v) => setGeneration('seed', v),
@@ -20,10 +21,9 @@ export const Controls = () => {
     },
   }))
 
-  useControls('Lumières', () => {
+  const [__, setStoreLight] = useControls('Lumières', () => {
     const res = {}
     Object.keys(lights).forEach((param) => {
-      console.log('param', param)
       res[param] = {
         value: lights[param].value,
         min: lights[param].min,
@@ -35,7 +35,7 @@ export const Controls = () => {
     return res
   })
 
-  useControls('Terrain', () => ({
+  const [___, setStoreTerrain] = useControls('Terrain', () => ({
     radius: {
       value: terrain.radius,
       min: 1,
@@ -54,7 +54,7 @@ export const Controls = () => {
     },
   }))
 
-  useControls(
+  const [____, setStoreGeneration] = useControls(
     'Paramètres',
     () => {
       const res = {}
@@ -103,6 +103,7 @@ export const Controls = () => {
   return (
     <div className="fixed top-2 right-2">
       <Leva fill />
+      <Presets setStoreGeneration={setStoreGeneration} setStoreSeed={setStoreSeed} setStoreTerrain={setStoreTerrain} />
     </div>
   )
 }

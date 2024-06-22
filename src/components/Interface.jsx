@@ -8,7 +8,6 @@ export const Interface = () => {
   return (
     <>
       <Controls />
-      <Presets />
 
       {/* Title */}
       <div className="flex absolute top-5 items-center left-1/2 transform -translate-x-1/2 justify-center text-stone-300 font-mono text-center flex-col gap-1">
