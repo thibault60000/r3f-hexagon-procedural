@@ -1,139 +1,14 @@
-import { Leva, useControls } from "leva";
-import state from "../state";
+import state from '../state'
+import { Controls } from './Controls'
+import { Presets } from './Presets'
 
 export const Interface = () => {
-  const generation = state((state) => state.generation);
-  const setGeneration = state((state) => state.setGeneration);
-  const setDeepGeneration = state((state) => state.setDeepGeneration);
-
-  const terrain = state((state) => state.terrain);
-  const setTerrain = state((state) => state.setTerrain);
-
-  const presets = state((state) => state.presets);
-
-  const [getStoreSeed, setStoreSeed] = useControls("Génération", () => ({
-    seed: {
-      value: generation.seed,
-      onChange: (v) => setGeneration("seed", v),
-      label: "Seed",
-    },
-  }));
-
-  const [getStoreTerrain, setStoreTerrain] = useControls("Terrain", () => ({
-    radius: {
-      value: terrain.radius,
-      min: 1,
-      max: 100,
-      step: 1,
-      label: "Rayon",
-      onChange: (v) => setTerrain("radius", v),
-    },
-    gap: {
-      value: terrain.gap,
-      min: 1,
-      max: 1.5,
-      step: 0.1,
-      label: "Espacement",
-      onChange: (v) => setTerrain("gap", v),
-    },
-  }));
-
-  const [getStoreGeneration, setStoreGeneration] = useControls(
-    "Paramètres",
-    () => {
-      const res = {};
-
-      Object.keys(generation)
-        .filter((k) => k !== "seed")
-        .forEach((param) => {
-          /* Case for Number */
-          if (typeof generation[param] === "number") {
-            res[param] = {
-              value: generation[param],
-              min: 0,
-              max: 1,
-              onChange: (v) => setGeneration(param, v),
-              label: generation[param].label,
-            };
-          }
-
-          /* Case for Object */
-          if (
-            typeof generation[param] === "object" &&
-            !generation[param].options
-          ) {
-            res[param] = {
-              value: generation[param].value,
-              min: generation[param].min,
-              max: generation[param].max,
-              onChange: (v) => setDeepGeneration(param, v),
-              label: generation[param].label,
-            };
-          }
-
-          /* Case for Object with options */
-          if (
-            typeof generation[param] === "object" &&
-            generation[param].options
-          ) {
-            res[param] = {
-              value: generation[param].value,
-              options: generation[param].options,
-              onChange: (v) => setDeepGeneration(param, v),
-              label: generation[param].label,
-            };
-          }
-        });
-
-      return res;
-    },
-    [generation, setGeneration]
-  );
+  const generation = state((state) => state.generation)
 
   return (
     <>
-      {/* Leva */}
-      <div className="fixed top-2 right-2">
-        <Leva fill />
-      </div>
-
-      {/* Presets */}
-      <div className="fixed bg-[#292d39] shadow-xl min-w-[200px] top-2 left-2 border-transparent flex flex-col rounded-lg gap-2">
-        <div className="px-4 text-center pt-2 pb-0 rounded-lg">
-          <h1 className="text-white text-sm"> Presets </h1>
-        </div>
-        <div className="bg-[#181c20] rounded-lg p-4 flex flex-col gap-2 items-start">
-          {Object.entries(presets).map(([key, value]) => {
-            return (
-              <button
-                key={key}
-                className="bg-transparent text-gray-500 hover:text-white text-xs"
-                onClick={() => {
-                  setStoreSeed({
-                    seed: value.seed,
-                  });
-                  setStoreTerrain({
-                    radius: value.radius,
-                    gap: value.gap,
-                  });
-                  setStoreGeneration({
-                    scale: value.scale,
-                    noiseType: value.noiseType,
-                    fractalType: value.fractalType,
-                    frequency: value.frequency,
-                    lacunarity: value.lacunarity,
-                    octaves: value.octaves,
-                    gain: value.gain,
-                    height: value.height,
-                  });
-                }}
-              >
-                 {value.label}
-              </button>
-            );
-          })}
-        </div>
-      </div>
+      <Controls />
+      <Presets />
 
       {/* Title */}
       <div className="flex absolute top-5 items-center left-1/2 transform -translate-x-1/2 justify-center text-stone-300 font-mono text-center flex-col gap-1">
@@ -147,5 +22,5 @@ export const Interface = () => {
         <span className="text-stone-500">Work in progress</span>
       </div>
     </>
-  );
-};
+  )
+}

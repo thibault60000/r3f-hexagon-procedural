@@ -39,6 +39,30 @@ export default create((set) => ({
     gap: 1,
   },
 
+  lights: {
+    hemisphereLightIntensity: {
+      value: 1, // default 0.4
+      step: 0.05,
+      min: 0.05,
+      max: 5,
+      label: 'Intensité Hemisphère',
+    },
+    directionalLightIntensity: {
+      value: 0.7, // default 2.5
+      step: 0.1,
+      min: 0.1,
+      max: 5,
+      label: 'Intensité soleil',
+    },
+    directionalLight2Intensity: {
+      value: 0.3, // default 0.3
+      step: 0.1,
+      min: 0.1,
+      max: 5,
+      label: 'Intensité projecteur',
+    },
+  },
+
   generation: {
     seed: Math.random(),
     scale: {
@@ -264,6 +288,18 @@ export default create((set) => ({
     set(
       produce((state) => {
         state.terrain[key] = value
+      }),
+    ),
+  setLights: (key, value) =>
+    set(
+      produce((state) => {
+        state.lights[key].value = value
+      }),
+    ),
+  setKey: (key, value) =>
+    set(
+      produce((state) => {
+        state[key] = value
       }),
     ),
   setDeepGeneration: (key, value) =>
