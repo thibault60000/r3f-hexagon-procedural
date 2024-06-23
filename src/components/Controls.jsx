@@ -13,27 +13,42 @@ export const Controls = () => {
   const lights = state((state) => state.lights)
   const setLights = state((state) => state.setLights)
 
-  const [_, setStoreSeed] = useControls('Génération', () => ({
-    seed: {
-      value: generation.seed,
-      onChange: (v) => setGeneration('seed', v),
-      label: 'Seed',
-    },
-  }))
-
-  const [__, setStoreLight] = useControls('Lumières', () => {
-    const res = {}
-    Object.keys(lights).forEach((param) => {
-      res[param] = {
-        value: lights[param].value,
-        min: lights[param].min,
-        max: lights[param].max,
-        onChange: (v) => setLights(param, v),
-        label: lights[param].label,
+  const [_, setStoreSeed] = useControls(
+    'Génération',
+    () => {
+      return {
+        seed: {
+          value: generation.seed,
+          onChange: (v) => setGeneration('seed', v),
+          label: 'Seed',
+        },
       }
-    })
-    return res
-  })
+    },
+
+    {
+      collapsed: true,
+    },
+  )
+
+  const [__, setStoreLight] = useControls(
+    'Lumières',
+    () => {
+      const res = {}
+      Object.keys(lights).forEach((param) => {
+        res[param] = {
+          value: lights[param].value,
+          min: lights[param].min,
+          max: lights[param].max,
+          onChange: (v) => setLights(param, v),
+          label: lights[param].label,
+        }
+      })
+      return res
+    },
+    {
+      collapsed: true,
+    },
+  )
 
   const [___, setStoreTerrain] = useControls('Terrain', () => ({
     radius: {

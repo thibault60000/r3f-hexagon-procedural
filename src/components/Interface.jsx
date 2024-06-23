@@ -1,6 +1,5 @@
 import state from '../state'
 import { Controls } from './Controls'
-import { Presets } from './Presets'
 
 export const Interface = () => {
   const generation = state((state) => state.generation)
