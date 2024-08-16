@@ -30,7 +30,7 @@ export const Controls = () => {
     },
   )
 
-  const [__, setStoreLight] = useControls(
+  useControls(
     'Lumières',
     () => {
       const res = {}
@@ -50,7 +50,7 @@ export const Controls = () => {
     },
   )
 
-  const [___, setStoreTerrain] = useControls('Terrain', () => ({
+  const [__, setStoreTerrain] = useControls('Terrain', () => ({
     radius: {
       value: terrain.radius,
       min: 1,
@@ -69,7 +69,7 @@ export const Controls = () => {
     },
   }))
 
-  const [____, setStoreGeneration] = useControls(
+  const [___, setStoreGeneration] = useControls(
     'Paramètres',
     () => {
       const res = {}
