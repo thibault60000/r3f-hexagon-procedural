@@ -1,3 +1,5 @@
+import FastNoiseLite from "fastnoise-lite";
+
 export default {
   theWall: {
     label: 'Wall',
